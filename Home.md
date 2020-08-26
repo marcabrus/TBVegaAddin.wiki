@@ -292,7 +292,9 @@ _Figure 4 Screenshot of the spreadsheet used to store all the info regarding VEG
 
 Code 4 Vega activation of all factories:
 
-| namespaceVegaAddins
+
+```cs
+namespaceVegaAddins
 {
 publicclassVegaAddin : IToolboxAddin
 {
@@ -348,8 +350,7 @@ returnModels;
 
  }
 
- |
-| --- |
+```
 
 ## QsarAddinDefinitions
 
@@ -361,7 +362,9 @@ The method getMetaDataValues will provide the metadata for the endpoint tree hie
 
 Code 5 getMetaDataValues mehod that extract info from the dictionary
 
-| publicstaticDictionary\&lt;string, string\&gt; getMetaDataValues(Dictionary\&lt;string, string\&gt; Modelinfo)
+
+```cs
+ publicstaticDictionary\&lt;string, string\&gt; getMetaDataValues(Dictionary\&lt;string, string\&gt; Modelinfo)
  {
 returnnewDictionary\&lt;string, string\&gt;()
  {
@@ -378,14 +381,16 @@ Modelinfo[&quot;Effect&quot;]
 Modelinfo[&quot;Test organisms (species)&quot;]
  }
  };
- } |
-| --- |
+ }
+
+```
 
 The method GetM4ObjectAbout will create an object that stores all the info of the model
 
 Code 6 GetM4ObjectAbout method
 
-| publicstaticTbObjectAboutGetM4ObjectAbout(Dictionary\&lt;string, string\&gt; Modelinfo)
+```cs
+publicstaticTbObjectAboutGetM4ObjectAbout(Dictionary\&lt;string, string\&gt; Modelinfo)
  {
 
 returnnewTbObjectAbout(
@@ -402,8 +407,9 @@ returnnewTbObjectAbout(
 newTbObjectAboutTextPair(&quot;Adopted&quot;, &quot;Toolbox 4.4. November 2019&quot;),
 newTbObjectAboutTextPair(&quot;Documentation&quot;, System.Reflection.Assembly.GetExecutingAssembly().CodeBase.Replace(&quot;VegaAddins.dll&quot;, &quot;guide/&quot; + Modelinfo[&quot;GuideUrl&quot;]))
  });
- } |
-| --- |
+ }
+
+```
 
 These info will be displayed in the modules section of the settings (the cog in the upper right corner of toolbox home).
 
@@ -421,7 +427,8 @@ In this class you will pass all the info collected in qsaraddindefinitions, plus
 
 Code 7 method to retrieve scale from modelinfo
 
-| //methods to return the scale
+```cs
+ //methods to return the scale
  //TODO check if scale is returned correctly, add some throwing errors
 publicTbScale returnscale(Dictionary\&lt;string, string\&gt; Modelinfo)
  {
@@ -455,8 +462,9 @@ returnTbRatioScale.EmptyRatioScale;
 returnnewTbRatioScale(Modelinfo[&quot;tag&quot;], Modelinfo[&quot;UnitFamily&quot;], Guid.Parse(Modelinfo[&quot;ClassesGUID&quot;]), Modelinfo[&quot;Unit&quot;]);
  }
  }
-} |
-| --- |
+} 
+
+```cs|
 
 ![](RackMultipart20200826-4-wvvtcy_html_79c0ad1fa8401f39.png)
 
@@ -571,7 +579,8 @@ defines the data that will be carried out with the prediction like metadata or d
 
 Code x
 
-| publicclassPredictionAddin : ITbPrediction
+```cs
+ publicclassPredictionAddin : ITbPrediction
 {
 publicPredictionAddin(TbDatavalue, TbMetadata metadata, IReadOnlyDictionary\&lt;TbObjectId, TbData\&gt; xDescriptorsValues)
  {
@@ -586,8 +595,9 @@ publicTbMetadataMetadata { get; }
 
 publicIReadOnlyDictionary\&lt;TbObjectId, TbData\&gt; XDescriptorsValues { get; }
  }
-} |
-| --- |
+} 
+
+```
 
 ##
 
@@ -599,7 +609,8 @@ In vega we populate a dictionary with all the info related to the prediction, an
 
 Code X
 
-| publicITbPredictionPredict(ITbBasket target)
+```cs
+ publicITbPredictionPredict(ITbBasket target)
  {
  target.WorkTask.TbToken.ThrowIfCancellationRequested();
 
@@ -644,7 +655,8 @@ There is a method to assess whether the QSAR is relevant for a certain chemical,
 
 Code x
 
-| publicboolIsRelevantToChemical(ITbBasket target, outstring reason)
+```cs
+ publicboolIsRelevantToChemical(ITbBasket target, outstring reason)
  {
 
 Dictionary\&lt;string, string\&gt; ModelPred = RetrieveModelPreD(target, Modelinfo);
@@ -655,14 +667,16 @@ returnfalse;
  }
  reason = (string)null;
 returntrue;
- } |
-| --- |
+ } 
+
+```
 
 For Vega implementation, the Applicability domain check is based on Applicability Domain Index. Once retrieved the applicability domain index, all prediction under 0.7 are considered unreliable
 
 Code x
 
-| publicTbDomainStatusCheckDomain(ITbBasket target)
+```cs
+publicTbDomainStatusCheckDomain(ITbBasket target)
  {
 Dictionary\&lt;string, string\&gt; ModelPred = RetrieveModelPreD(target, Modelinfo);
 
@@ -681,8 +695,7 @@ returnTbDomainStatus.Undefined;
  }
 return ADI \&gt; 0.7 ? TbDomainStatus.InDomain : TbDomainStatus.OutOfDomain;
  }
- |
-| --- |
+```
 
 #
 
