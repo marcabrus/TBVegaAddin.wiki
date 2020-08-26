@@ -26,7 +26,7 @@ The built-in wizard present in the toolbox is meant to be used when you have dev
 
 In order to get the list of possible calculators you should open the toolbox go to settings (the cog in the upper right corner of toolbox home) go to modules ad look at all the possible 2D and 3D calculators.
 
-![](RackMultipart20200826-4-wvvtcy_html_b080314eca73de5.gif) ![](RackMultipart20200826-4-wvvtcy_html_521a691259a50a4f.png)
+![](https://github.com/marcabrus/TBVegaAddin/blob/master/Figures/fig%201.png)
 
 _Figure 1 position of 2d and 3d calculators used for QSAR equation_
 
@@ -36,7 +36,7 @@ Moreover, built in applicability domain is a kind of profiler, but sometimes cou
 
 # Section to fill for a working QSAR model
 
-The mandatory information in order to build a QSAR modela re basically the same as the wizard, and they are devoted to have a qsar prediction that can be accepted for regulatory use.
+The mandatory information in order to build a QSAR model are basically the same as the wizard, and they are devoted to have a qsar prediction that can be accepted for regulatory use.
 
 ## Important sections - mandatory for correct work of the QSAR
 
@@ -54,7 +54,7 @@ The mandatory information in order to build a QSAR modela re basically the same 
 
 # Developer perspective:
 
-![](RackMultipart20200826-4-wvvtcy_html_47b6691f17981922.png)
+![](https://github.com/marcabrus/TBVegaAddin/blob/master/Figures/fig%202.png)
 
 _Figure 2 Example of Software development cycle_
 
@@ -99,7 +99,7 @@ All the three solutions have been tested and the faster and complete solution wa
 
 Jninet was not only faster, but let you pass with a single call the entire set of information required (prediction, reliability assessment, indices of applicability domain, etc.) and required just the development of basic java API.
 
-![](RackMultipart20200826-4-wvvtcy_html_48c416e969e9cdaa.png)
+![](https://github.com/marcabrus/TBVegaAddin/blob/master/Figures/fig%203.png)
 
 _Figure 3 Graphical representation of the jninet workfow_
 
