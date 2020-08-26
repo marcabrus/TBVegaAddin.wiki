@@ -137,68 +137,69 @@ The second passage was to use proxygen (a development tool that defines and gene
 Once you have generated the dll you can call all the java methods from c#.
 
 Code 1 this example shows a method that convert the java object **VegaDockObject** into a dictionary :
+```cs
+public Dictionary<string, string> RetrieveModelPreD(ITbBasket target, Dictionary<string, string> Modelinfo) 
 
-| publicDictionary\&lt;string, string\&gt; RetrieveModelPreD(ITbBasket target, Dictionary\&lt;string, string\&gt; Modelinfo)
+{ 
 
-{
+Dictionary<string, string> ModelPred = new Dictionary<string, string>(); 
 
-Dictionary\&lt;string, string\&gt; ModelPred = newDictionary\&lt;string, string\&gt;();
+if (IsDisconnected(target)) 
 
-if (IsDisconnected(target))
+{ 
 
-{
+ModelPred.Add("error", "Unable to run the model. SMILES provided is a Disconnected Structure"); 
 
-ModelPred.Add(&quot;error&quot;, &quot;Unable to run the model. SMILES provided is a Disconnected Structure&quot;);
+return ModelPred; 
 
-return ModelPred;
+} 
+
+
+
+string tag = this.Modelinfo["tag"]; 
+
+var setup = new BridgeSetup(false); 
+
+// (System.Reflection.Assembly.GetExecutingAssembly().Location) take the path where the the jars are stored, usuallly is the folder where the addin is deployed 
+
+setup.AddAllJarsClassPath(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location)); 
+
+Bridge.CreateJVM(setup); 
+
+Bridge.RegisterAssembly(typeof(VegaDockObject).Assembly); 
+
+VegaDockObject vdo = new VegaDockObject(); 
+
+vdo.run(tag, target.Chemical.Smiles); 
+
+if (vdo.error.length() != 0) 
+
+{ 
+
+ModelPred.Add("error", vdo.error); 
+
+return ModelPred; 
+
+} 
+
+ModelPred.Add("prediction", vdo.prediction); 
+
+ModelPred.Add("assessment", vdo.assessment); 
+
+ModelPred.Add("assessment_verbose", vdo.assessment_verbose); 
+
+ModelPred.Add("Experimental", vdo.Experimental); 
+
+ModelPred.Add("ADI", vdo.ADI); 
+
+ModelPred.Add("Similar_molecules_index", vdo.Similar_molecules_index); 
+
+ModelPred.Add("Similar_molecules_smiles", vdo.Similar_molecules_smiles); 
+
+return ModelPred; 
 
 }
-
-string tag = this.Modelinfo[&quot;tag&quot;];
-
-var setup = newBridgeSetup(false);
-
-// (System.Reflection.Assembly.GetExecutingAssembly().Location) take the path where the the jars are stored, usuallly is the folder where the addin is deployed
-
-setup.AddAllJarsClassPath(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location));
-
-Bridge.CreateJVM(setup);
-
-Bridge.RegisterAssembly(typeof(VegaDockObject).Assembly);
-
-VegaDockObject vdo = newVegaDockObject();
-
-vdo.run(tag, target.Chemical.Smiles);
-
-if (vdo.error.length() != 0)
-
-{
-
-ModelPred.Add(&quot;error&quot;, vdo.error);
-
-return ModelPred;
-
-}
-
-ModelPred.Add(&quot;prediction&quot;, vdo.prediction);
-
-ModelPred.Add(&quot;assessment&quot;, vdo.assessment);
-
-ModelPred.Add(&quot;assessment\_verbose&quot;, vdo.assessment\_verbose);
-
-ModelPred.Add(&quot;Experimental&quot;, vdo.Experimental);
-
-ModelPred.Add(&quot;ADI&quot;, vdo.ADI);
-
-ModelPred.Add(&quot;Similar\_molecules\_index&quot;, vdo.Similar\_molecules\_index);
-
-ModelPred.Add(&quot;Similar\_molecules\_smiles&quot;, vdo.Similar\_molecules\_smiles);
-
-return ModelPred;
-
-}
- |
-| --- |
+```
 
 #
 
@@ -235,37 +236,38 @@ Focusing on the fourth example, the QSAR implementation, is a simple linear regr
 
 Code 2 Example provided by LMC on how to perform a prediction via SDK
 
-| publicTbScalarDataCalculate(ITbBasket target)
- {
-var targetLogKow =
- target.WorkTask.CalcService.CalculateParameter(\_logKowDescriptor.Descriptor, null, target);
+```cs
+  public TbScalarData Calculate(ITbBasket target)
+        {
+            var targetLogKow =
+                target.WorkTask.CalcService.CalculateParameter(_logKowDescriptor.Descriptor, null, target);
 
-//throw if task is canceled to not return wrong results
- target.WorkTask.TbToken.ThrowIfCancellationRequested();
+            //throw if task is canceled to not return wrong results
+            target.WorkTask.TbToken.ThrowIfCancellationRequested();
 
-if (targetLogKow?.Value == null)
-returnnull;
-var predictedValue = -2.16 - 0.723 \* targetLogKow.Value.Value;
-returnnewTbScalarData(\_qsarUnit, predictedValue);
- } |
-| --- |
+            if (targetLogKow?.Value == null)
+                return null;
+            var predictedValue = -2.16 - 0.723 * targetLogKow.Value.Value;
+            return new TbScalarData(_qsarUnit, predictedValue);
+
+```
 
 Applicability domain is based on range boundary of logKOW (-1.31\&lt;logKOW\&lt;6.2):
 
 Code 3 Example provided by LMC on how to perform an applicability domain Check via SDK
 
-| publicTbDomainStatusCheckDomain(ITbBasket basket)
- {
-var chemLogKow = basket.WorkTask.CalcService.CalculateParameter(\_logKowDescriptor.Descriptor, null, basket);
-if (chemLogKow?.Value == null)
-returnTbDomainStatus.Undefined;
-if (chemLogKow.Value.Value \&gt; -1.31 &amp;&amp; chemLogKow.Value.Value \&lt; 6.2)
-returnTbDomainStatus.InDomain;
-returnTbDomainStatus.OutOfDomain;
- }
- |
-| --- |
+```cs
+public TbDomainStatus CheckDomain(ITbBasket basket)
+        {
+            var chemLogKow = basket.WorkTask.CalcService.CalculateParameter(_logKowDescriptor.Descriptor, null, basket);
+            if (chemLogKow?.Value == null)
+                return TbDomainStatus.Undefined;
+            if (chemLogKow.Value.Value > -1.31 && chemLogKow.Value.Value < 6.2)
+                return TbDomainStatus.InDomain;
+            return TbDomainStatus.OutOfDomain;
+        }
 
+```
 Analysing the example, it&#39;s easy to understand what are the required classes to build a successful plugin via SDK.
 
 ## Required classes for the docking
@@ -466,7 +468,8 @@ _Figure 7 List of the prefererred units as enumerated into the ToolBox_
 
 **Code 8** class
 
-| namespaceVegaAddins.Qsar
+```cs
+namespaceVegaAddins.Qsar
 {
 publicclassTbQsarAddinFactory : ITbQsarFactory, ITbObjectFactory, ITbObjectFactoryDomain
 {
@@ -560,10 +563,7 @@ Metadata = newTbMetadata((IReadOnlyDictionary\&lt;string, string\&gt;)QsarAddinD
 this.ScaleDeclaration = returnscale(Modelinfo);
 
  }
-
-
- |
-| --- |
+```
 
 PredictionAddin
 
