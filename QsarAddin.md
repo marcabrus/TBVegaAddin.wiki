@@ -1,5 +1,3 @@
-## QsarAddin
-
 The QSARaddin is the class that contains the metods to retrieve prediction, applicability domain, relevancy of qsar and calcualte the possible descriptors.
 
 In vega we populate a dictionary with all the info related to the prediction, and then we use this thicionary to fill the mandatory info specified in predictionAddin.
