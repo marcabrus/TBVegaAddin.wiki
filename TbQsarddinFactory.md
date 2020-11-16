@@ -1,7 +1,5 @@
 Bundles all the classes together.
 
-Bundles all the classes together.
-
 In this class you will pass all the info collected in qsaraddindefinitions, plus you define the unit scale of the prediction. There is a list of scales already implemented in the toolbox, with the default value and al the possible transformations. Before creating a new unit it&#39;s strongly advised to look at the scales already present. The implemented sc_ales_ are not yet harmonized with the one present into the toolbox, but they have an identifier referred to the current model.
 
 Code 7 method to retrieve scale from modelinfo
