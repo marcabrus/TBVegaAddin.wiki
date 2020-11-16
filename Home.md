@@ -211,22 +211,22 @@ The SDK provided by LMC contains the source code of the API, with some info abou
 
 The reported examples are:
 
-1. **Parameter calculator: &quot;(Test) Characters count&quot;**
+1. **Parameter calculator: "(Test) Characters count"**
 
   - calculate count of characters in SMILES
 
-1. **Profiler: &quot;(Test) ONS atoms&quot;**
+1. **Profiler: "(Test) ONS atoms"**
 
   - Categories: Has oxygen; Has nitrogen; Has sulfur
 
-1. **Metabolism simulator &quot;(Test) ONS-Carbons&quot;**
+1. **Metabolism simulator "(Test) ONS-Carbons"**
 
-  - If SMILES contains „O&quot; return x metabolites OC\&lt;1-x\&gt;, where x=count of „O&quot; in SMILES
-  - If SMILES contains „N&quot; return y metabolites NC\&lt;1-y\&gt;, where y=count of „N&quot; in SMILES
-  - If SMILES contains „S&quot; return z metabolites NC\&lt;1-z\&gt;, where z=count of „S&quot; in SMILES
+  - If SMILES contains „O" return x metabolites OC<1-x>, where x=count of „O" in SMILES
+  - If SMILES contains „N" return y metabolites NC<1-y>, where y=count of „N" in SMILES
+  - If SMILES contains „S" return z metabolites NC<1-z>, where z=count of „S" in SMILES
   - Otherwise no metabolites.
 
-1. **QSAR: &quot;(Test) LC50&quot;**
+1. **QSAR: "(Test) LC50"**
 
   - Predict LC50 for Pimephales promelas = – 2.16 – 0.723 \* log Kow, log(mol/L)
 
@@ -252,7 +252,7 @@ Code 2 Example provided by LMC on how to perform a prediction via SDK
 
 ```
 
-Applicability domain is based on range boundary of logKOW (-1.31\&lt;logKOW\&lt;6.2):
+Applicability domain is based on range boundary of logKOW (-1.31<logKOW<6.2):
 
 Code 3 Example provided by LMC on how to perform an applicability domain Check via SDK
 
@@ -299,22 +299,22 @@ namespaceVegaAddins
 publicclassVegaAddin : IToolboxAddin
 {
 
-publicIEnumerable\&lt;ITbObjectFactory\&gt; GetToolboxObjectFactories()
+publicIEnumerable<ITbObjectFactory> GetToolboxObjectFactories()
  {
-List\&lt;Dictionary\&lt;string, string\&gt;\&gt; VegaModels = RetrieveModelInfo(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location));
-List\&lt;ITbObjectFactory\&gt; tbObjectFactoryList = newList\&lt;ITbObjectFactory\&gt;();
-foreach (Dictionary\&lt;string, string\&gt; model inVegaModels.Where(f =\&gt; f[&quot;UnitFamily&quot;]!=&quot;&quot;))
+List<Dictionary<string, string>> VegaModels = RetrieveModelInfo(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location));
+List<ITbObjectFactory> tbObjectFactoryList = newList<ITbObjectFactory>();
+foreach (Dictionary<string, string> model inVegaModels.Where(f => f["UnitFamily"]!=""))
 
 //EXCLUDE CLASSIFICATION MODELS
 
  tbObjectFactoryList.Add((ITbObjectFactory)newTbQsarAddinFactory(model));
 
-return (IEnumerable\&lt;ITbObjectFactory\&gt;)tbObjectFactoryList;
+return (IEnumerable<ITbObjectFactory>)tbObjectFactoryList;
 
  }
-privateList\&lt;Dictionary\&lt;string, string\&gt;\&gt; RetrieveModelInfo(string path)
+privateList<Dictionary<string, string>> RetrieveModelInfo(string path)
  {
-string csvpath = path + &quot;/Vega Models.txt&quot;;
+string csvpath = path + "/Vega Models.txt";
 //retrieve from CSV
 var lines = File.ReadAllLines(csvpath);
 
@@ -322,7 +322,7 @@ var lines = File.ReadAllLines(csvpath);
 string[] columnHeaders = lines[0].Split(&#39;\t&#39;);
 
 //2. Instantiate your end result variable.
-List\&lt;Dictionary\&lt;string, string\&gt;\&gt; Models = newList\&lt;Dictionary\&lt;string, string\&gt;\&gt;();
+List<Dictionary<string, string>> Models = newList<Dictionary<string, string>>();
 
 ////3. create the bridge between java and cr to get more info N.B. THIS IS IF YOU WANT TO EXTRACT INFO FROM INSILICOCORE
 
@@ -330,13 +330,13 @@ List\&lt;Dictionary\&lt;string, string\&gt;\&gt; Models = newList\&lt;Dictionary
 foreach (var line in lines.Skip(1))
  {
 //3.1 Instantiate the resulting dictionary
-var newDict = newDictionary\&lt;string, string\&gt;();
+var newDict = newDictionary<string, string>();
 
 //3.2 Split the data
 var cells = line.Split(&#39;\t&#39;);
 
 //3.3 Add an entry for each retrieved header.
-for (int i = 0; i \&lt; columnHeaders.Length; i++)
+for (int i = 0; i < columnHeaders.Length; i++)
  {
  newDict.Add(columnHeaders[i], cells[i]);
  }
@@ -364,21 +364,21 @@ Code 5 getMetaDataValues mehod that extract info from the dictionary
 
 
 ```cs
- publicstaticDictionary\&lt;string, string\&gt; getMetaDataValues(Dictionary\&lt;string, string\&gt; Modelinfo)
+ publicstaticDictionary<string, string> getMetaDataValues(Dictionary<string, string> Modelinfo)
  {
-returnnewDictionary\&lt;string, string\&gt;()
+returnnewDictionary<string, string>()
  {
  {
-&quot;Endpoint&quot;,
-Modelinfo[&quot;Endpoint&quot;]
+"Endpoint",
+Modelinfo["Endpoint"]
  },
  {
-&quot;Effect&quot;,
-Modelinfo[&quot;Effect&quot;]
+"Effect",
+Modelinfo["Effect"]
  },TODO IF species is unknown
  {
-&quot;Test organisms (species)&quot;,
-Modelinfo[&quot;Test organisms (species)&quot;]
+"Test organisms (species)",
+Modelinfo["Test organisms (species)"]
  }
  };
  }
@@ -390,22 +390,22 @@ The method GetM4ObjectAbout will create an object that stores all the info of th
 Code 6 GetM4ObjectAbout method
 
 ```cs
-publicstaticTbObjectAboutGetM4ObjectAbout(Dictionary\&lt;string, string\&gt; Modelinfo)
+publicstaticTbObjectAboutGetM4ObjectAbout(Dictionary<string, string> Modelinfo)
  {
 
 returnnewTbObjectAbout(
-/\*Description\*/Modelinfo[&quot;Description(long)&quot;],
-/\*donator \*/&quot;Istituto di Ricerche Farmacologiche Mario Negri IRCCS Laboratory of Environmental Chemistry and Toxicology Via Mario Negri 2, 20156 Milan, Italy&quot;,
-/\* disclaimer\*/&quot;Vega implementation based on version 1.1.5 BETA \nThe application is released under the GNU GPL-3 license\nVega uses the following libraries:\n\tChemistry Development Kit (CDK) ver 1.4.9\n\tiText ver 2.1.4\n\tWeka ver 3.5.8\n\tHttpClient(Apache HttpComponents) ver 4.1.3\n\tjPMML ver 1.3.6&quot;,
-/\* authors\*/&quot;Istituto di Ricerche Farmacologiche Mario Negri IRCCS Laboratory of Environmental Chemistry and Toxicology Via Mario Negri 2, 20156 Milan, Italy&quot;,
-/\* url \*/&quot;https://www.vegahub.eu/&quot;,
-/\* name\*/&quot;VEGA - &quot;+ Modelinfo[&quot;Modelname&quot;],
-/\*helpFile\*/System.Reflection.Assembly.GetExecutingAssembly().CodeBase.Replace(&quot;VegaAddins.dll&quot;, &quot;guide/&quot; + Modelinfo[&quot;GuideUrl&quot;]),
+/\*Description\*/Modelinfo["Description(long)"],
+/\*donator \*/"Istituto di Ricerche Farmacologiche Mario Negri IRCCS Laboratory of Environmental Chemistry and Toxicology Via Mario Negri 2, 20156 Milan, Italy",
+/\* disclaimer\*/"Vega implementation based on version 1.1.5 BETA \nThe application is released under the GNU GPL-3 license\nVega uses the following libraries:\n\tChemistry Development Kit (CDK) ver 1.4.9\n\tiText ver 2.1.4\n\tWeka ver 3.5.8\n\tHttpClient(Apache HttpComponents) ver 4.1.3\n\tjPMML ver 1.3.6",
+/\* authors\*/"Istituto di Ricerche Farmacologiche Mario Negri IRCCS Laboratory of Environmental Chemistry and Toxicology Via Mario Negri 2, 20156 Milan, Italy",
+/\* url \*/"https://www.vegahub.eu/",
+/\* name\*/"VEGA - "+ Modelinfo["Modelname"],
+/\*helpFile\*/System.Reflection.Assembly.GetExecutingAssembly().CodeBase.Replace("VegaAddins.dll", "guide/" + Modelinfo["GuideUrl"]),
 /\*additionalInfo \*/
-(IEnumerable\&lt;TbObjectAboutTextPair\&gt;)newTbObjectAboutTextPair[2]
+(IEnumerable<TbObjectAboutTextPair>)newTbObjectAboutTextPair[2]
  {
-newTbObjectAboutTextPair(&quot;Adopted&quot;, &quot;Toolbox 4.4. November 2019&quot;),
-newTbObjectAboutTextPair(&quot;Documentation&quot;, System.Reflection.Assembly.GetExecutingAssembly().CodeBase.Replace(&quot;VegaAddins.dll&quot;, &quot;guide/&quot; + Modelinfo[&quot;GuideUrl&quot;]))
+newTbObjectAboutTextPair("Adopted", "Toolbox 4.4. November 2019"),
+newTbObjectAboutTextPair("Documentation", System.Reflection.Assembly.GetExecutingAssembly().CodeBase.Replace("VegaAddins.dll", "guide/" + Modelinfo["GuideUrl"]))
  });
  }
 
@@ -421,183 +421,7 @@ TODO Add screen with the results
 
 ## TbQsarddinFactory
 
-Bundles all the classes together.
 
-In this class you will pass all the info collected in qsaraddindefinitions, plus you define the unit scale of the prediction. There is a list of scales already implemented in the toolbox, with the default value and al the possible transformations. Before creating a new unit it&#39;s strongly advised to look at the scales already present. The implemented sc_ales_ are not yet harmonized with the one present into the toolbox, but they have an identifier referred to the current model.
-
-Code 7 method to retrieve scale from modelinfo
-
-```cs
- //methods to return the scale
- //TODO check if scale is returned correctly, add some throwing errors
-publicTbScale returnscale(Dictionary\&lt;string, string\&gt; Modelinfo)
- {
-if (Modelinfo[&quot;Unit&quot;] == &quot;a-dimensional&quot;)
- {
-return (TbScale)newTbRatioScale(TbScale.MolarConcentration, &quot;mol/L&quot;);
- }
-//generalize with unit family
-if (Modelinfo[&quot;Endpoint&quot;] == &quot;BCF&quot;)
- {
-return (TbScale)newTbRatioScale(TbScale.SpecificVolume, Modelinfo[&quot;Unit&quot;]);
- }
-if (Modelinfo[&quot;UnitFamily&quot;] == &quot;Mass concentration&quot;)
- {
-return (TbScale)newTbRatioScale(TbScale.MassConcentration, Modelinfo[&quot;Unit&quot;]);
-
- }
-
-if (Modelinfo[&quot;Classes&quot;] != &quot;?&quot;)
- {
-string[] classes = Modelinfo[&quot;Classes&quot;].Split(new[] { &quot;;&quot; }, StringSplitOptions.None); ;
-returnnewTbOrdinalScale(Modelinfo[&quot;tag&quot;], Modelinfo[&quot;UnitFamily&quot;], Guid.Parse(Modelinfo[&quot;ClassesGUID&quot;]), classes);
- }
-
-if (Modelinfo[&quot;Unit&quot;] == &quot;Unknown&quot;| Modelinfo[&quot;Unit&quot;] == &quot;no Unit&quot;)
- {
-
-returnTbRatioScale.EmptyRatioScale;
- }
-//TODO add the correct tag
-returnnewTbRatioScale(Modelinfo[&quot;tag&quot;], Modelinfo[&quot;UnitFamily&quot;], Guid.Parse(Modelinfo[&quot;ClassesGUID&quot;]), Modelinfo[&quot;Unit&quot;]);
- }
- }
-} 
-
-```cs|
-
-![](RackMultipart20200826-4-wvvtcy_html_79c0ad1fa8401f39.png)
-
-_Figure 6 List of all the scales present into the ToolBox_
-
-![](RackMultipart20200826-4-wvvtcy_html_a87464f0d5491fbc.png)
-
-_Figure 7 List of the prefererred units as enumerated into the ToolBox_
-
-**Code 8** class
-
-```cs
-namespaceVegaAddins.Qsar
-{
-publicclassTbQsarAddinFactory : ITbQsarFactory, ITbObjectFactory, ITbObjectFactoryDomain
-{
-
-privatereadonlyDictionary\&lt;string, string\&gt; Modelinfo;
-
-publicTbObjectFlagsFlags { get; }
-
-publicQsarFlagsQsarFlags
-{
-get
-{
-returnQsarFlags.None;
- }
- }
-
-publicTbObjectIdObjectId { get; }
-
-publicTbObjectAboutObjectAbout { get; }
-
-publicstringClientDomainExplainer
-{
-get
-{
-return&quot;VEGA ADI&quot;;
- }
- }
-
-publicTbMetadataMetadata { get; }
-
-publicstringAgreementInfo
-{
-get
-{
-return (string)null;
- }
- }
-
-publicstringReportDisclaimer
-{
-get
-{
-return (string)null;
- }
- }
-
-publicIReadOnlyList\&lt;string\&gt;EndpointLocation { get; }
-
-publicTbScaleScaleDeclaration { get; }
-
-publicIReadOnlyList\&lt;QsarDescriptorInfo\&gt; XDescriptors { get; privateset; }
-
-publicstringQmrfLocation { get; privateset; }
-
-publicTbQsarStatisticsStatistics
-{
-get
-{
-returnQsarAddinDefinitions.M4RatioModelStatistics;
- }
- }
-
-publicTbQsarAddinFactory(Dictionary\&lt;string, string\&gt; Modelinfo)
- {
-this.Modelinfo = Modelinfo;
-
-Flags = TbObjectFlags.None;
-//Here should be extracted from data
-ObjectId = newTbObjectId(&quot;VEGA - &quot;+ Modelinfo[&quot;Modelname&quot;], newGuid(Modelinfo[&quot;Guid&quot;]), newVersion(1, 0));
-ObjectAbout = QsarAddinDefinitions.GetM4ObjectAbout(Modelinfo);
-EndpointLocation = newList\&lt;string\&gt;()
- {
-Modelinfo[&quot;Endpoint location1&quot;],
-Modelinfo[&quot;Endpoint location2&quot;]
- };
-//deal with not reported duration key
-Tuple\&lt;string, TbData\&gt; durationKeyValuePair = newTuple\&lt;string, TbData\&gt;(&quot;Duration&quot;, newTbData(newTbUnit(TbScale.EmptyRatioScale.Name, string.Empty), newdouble?(0.0)));
-if (Modelinfo[&quot;Duration(unit)&quot;] != &quot;&quot;)
- {
- durationKeyValuePair = newTuple\&lt;string, TbData\&gt;(&quot;Duration&quot;, newTbData(newTbUnit(TbScale.Time.Name, Modelinfo[&quot;Duration(unit)&quot;]),
-double.Parse(Modelinfo[&quot;Duration(value)&quot;])));
- }
-// define metadata for the endpoint tree hierachy
-Metadata = newTbMetadata((IReadOnlyDictionary\&lt;string, string\&gt;)QsarAddinDefinitions.getMetaDataValues(Modelinfo), (IReadOnlyDictionary\&lt;string, TbData\&gt;)newDictionary\&lt;string, TbData\&gt;()
- {
- {
- durationKeyValuePair.Item1,
- durationKeyValuePair.Item2
-}
- });
-this.ScaleDeclaration = returnscale(Modelinfo);
-
- }
-```
-
-PredictionAddin
-
-defines the data that will be carried out with the prediction like metadata or descriptor values.
-
-Code x
-
-```cs
- publicclassPredictionAddin : ITbPrediction
-{
-publicPredictionAddin(TbDatavalue, TbMetadata metadata, IReadOnlyDictionary\&lt;TbObjectId, TbData\&gt; xDescriptorsValues)
- {
-Value = value;
-Metadata = metadata;
-XDescriptorsValues = xDescriptorsValues.ToDictionary(kvp =\&gt; kvp.Key, kvp =\&gt; kvp.Value);
- }
-
-publicTbDataValue { get; }
-
-publicTbMetadataMetadata { get; }
-
-publicIReadOnlyDictionary\&lt;TbObjectId, TbData\&gt; XDescriptorsValues { get; }
- }
-} 
-
-```
 
 ##
 
@@ -618,25 +442,25 @@ Code X
 TbData predictedTbData = (TbData)Calculate(target);
 
  //mock descriptor
-Dictionary\&lt;string, string\&gt; ModelPred = this.RetrieveModelPreD(target, Modelinfo);
+Dictionary<string, string> ModelPred = this.RetrieveModelPreD(target, Modelinfo);
 
 TbDataMockdescriptordata = newTbData(this.qsarUnit, newdouble?());
 
-Dictionary\&lt;string, string\&gt; AdditionalMetadata = newDictionary\&lt;string, string\&gt;()
+Dictionary<string, string> AdditionalMetadata = newDictionary<string, string>()
  {
  {
-&quot;Guide name&quot;,
+"Guide name",
 
-this.Modelinfo[&quot;GuideUrl&quot;]
+this.Modelinfo["GuideUrl"]
  } };
-if (ModelPred.ContainsKey(&quot;assessment&quot;))
-AdditionalMetadata.Add(&quot;Assessment&quot;, ModelPred[&quot;assessment&quot;]);
-if (ModelPred.ContainsKey(&quot;assessment\_verbose&quot;))
-AdditionalMetadata.Add(&quot;Brief Explanation&quot;, ModelPred[&quot;assessment\_verbose&quot;]);
-if (ModelPred.ContainsKey(&quot;Similar\_molecules\_smiles&quot;))
-AdditionalMetadata.Add(&quot;Analogues&#39; SMILES&quot;, ModelPred[&quot;Similar\_molecules\_smiles&quot;]);
+if (ModelPred.ContainsKey("assessment"))
+AdditionalMetadata.Add("Assessment", ModelPred["assessment"]);
+if (ModelPred.ContainsKey("assessment\_verbose"))
+AdditionalMetadata.Add("Brief Explanation", ModelPred["assessment\_verbose"]);
+if (ModelPred.ContainsKey("Similar\_molecules\_smiles"))
+AdditionalMetadata.Add("Analogues&#39; SMILES", ModelPred["Similar\_molecules\_smiles"]);
 
-Dictionary\&lt;TbObjectId, TbData\&gt; matrixdescriptorvalues = newDictionary\&lt;TbObjectId, TbData\&gt;()
+Dictionary<TbObjectId, TbData> matrixdescriptorvalues = newDictionary<TbObjectId, TbData>()
  {
  {
 this.objectId,
@@ -644,8 +468,8 @@ Mockdescriptordata
 }
  };
 //run method Retrieve ADI, to retrieve all adi indexes
-Dictionary\&lt;string, TbData\&gt; ADImetadata = this.RetrieveAdi(target, Modelinfo);
-TbMetadata metadata = newTbMetadata((IReadOnlyDictionary\&lt;string, string\&gt;)AdditionalMetadata, (IReadOnlyDictionary\&lt;string, TbData\&gt;)ADImetadata);
+Dictionary<string, TbData> ADImetadata = this.RetrieveAdi(target, Modelinfo);
+TbMetadata metadata = newTbMetadata((IReadOnlyDictionary<string, string>)AdditionalMetadata, (IReadOnlyDictionary<string, TbData>)ADImetadata);
 
 returnnewPredictionAddin(predictedTbData, metadata, matrixdescriptorvalues);
  } |
@@ -659,10 +483,10 @@ Code x
  publicboolIsRelevantToChemical(ITbBasket target, outstring reason)
  {
 
-Dictionary\&lt;string, string\&gt; ModelPred = RetrieveModelPreD(target, Modelinfo);
-if (ModelPred.ContainsKey(&quot;error&quot;))
+Dictionary<string, string> ModelPred = RetrieveModelPreD(target, Modelinfo);
+if (ModelPred.ContainsKey("error"))
  {
- reason = ModelPred[&quot;error&quot;];
+ reason = ModelPred["error"];
 returnfalse;
  }
  reason = (string)null;
@@ -678,22 +502,22 @@ Code x
 ```cs
 publicTbDomainStatusCheckDomain(ITbBasket target)
  {
-Dictionary\&lt;string, string\&gt; ModelPred = RetrieveModelPreD(target, Modelinfo);
+Dictionary<string, string> ModelPred = RetrieveModelPreD(target, Modelinfo);
 
-if (ModelPred.ContainsKey(&quot;error&quot;))
+if (ModelPred.ContainsKey("error"))
  {
 returnTbDomainStatus.Undefined;
  }
 double ADI;
 try
 {
- ADI = double.Parse(ModelPred[&quot;ADI&quot;]);
+ ADI = double.Parse(ModelPred["ADI"]);
  }
 catch
 {
 returnTbDomainStatus.Undefined;
  }
-return ADI \&gt; 0.7 ? TbDomainStatus.InDomain : TbDomainStatus.OutOfDomain;
+return ADI > 0.7 ? TbDomainStatus.InDomain : TbDomainStatus.OutOfDomain;
  }
 ```
 
@@ -707,7 +531,7 @@ Chemicalwithdata object need to be expanded with **more info** (e.g. CAS number)
 
 The data table that contains prediction values and metadata has the column names sorted alphabetically. To make easier the consultation of these tables, could be useful to **group the columns in macro areas**.
 
-Some QSAR models are based on values selected according to REACH principles, but related to **more than species**. (For example for fish toxicity studies, the test can be performed on different species as reported on &quot;Chapter R.7b: Endpoint specific guidance&quot;) Toolbox can&#39;t let you to choose more than ones species, or have a possibility to have as species info an identifier for all the approved species for REACH.
+Some QSAR models are based on values selected according to REACH principles, but related to **more than species**. (For example for fish toxicity studies, the test can be performed on different species as reported on "Chapter R.7b: Endpoint specific guidance") Toolbox can&#39;t let you to choose more than ones species, or have a possibility to have as species info an identifier for all the approved species for REACH.
 
 Some QSAR models generate a **pdf report** , which contains detailed information about the predictions, reliability and possibly some plots. Currently is not possible to save this pdf after running a model in the TB. This function could be very useful in more than one case.
 
@@ -717,7 +541,7 @@ It&#39;s possible to retrieve train and test information of the developed model.
 
 ## VEGA side
 
-Currently the **scales** are most of the time bound to the model. For classification model each scale, even if it has the same value, is considered as a different entity. For the next verion of the plugin it could be useful to harmonize all the units and scales, in order that different models give comparable results.
+Currently the **scales** are most of the time bound to the model. For classification model each scale, even if it has the same value, is considered as a different entity. For the next version of the plugin it could be useful to harmonize all the units and scales, in order that different models give comparable results.
 
 It could be useful to have the **pdf report** generated by Vega available for the user. Currently is not possible to download it, once performed the prediction, from the toolbox.
 
