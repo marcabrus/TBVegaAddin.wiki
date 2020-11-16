@@ -41,7 +41,7 @@ returnnewTbRatioScale(Modelinfo["tag"], Modelinfo["UnitFamily"], Guid.Parse(Mode
  }
 } 
 
-```cs|
+```
 
 ![](RackMultipart20200826-4-wvvtcy_html_79c0ad1fa8401f39.png)
 
