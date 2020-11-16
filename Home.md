@@ -274,9 +274,9 @@ Analysing the example, it&#39;s easy to understand what are the required classes
 
 ## A classical QSAR plugin node consists of four basic classes:
 
-1. **Toolbox Addin** - A C# assembly/module that implements IToolboxAddin (which provides a list of IObjectFactory Toolbox objects).
-2. **Toolbox Instance** (TbQsarAddinFactory) - Prepared Instance : Bundles all the classes together.
-3. The **QsarAddinDefinitions** (not mandatory) Info about the model
+1. **[ToolboxAddin](https://github.com/marcabrus/TBVegaAddin/wiki/ToolboxAddin)** - A C# assembly/module that implements IToolboxAddin (which provides a list of IObjectFactory Toolbox objects).
+2. **Toolbox Instance** ([TbQsaraddinFactory](https://github.com/marcabrus/TBVegaAddin/wiki/TbQsaraddinFactory)) - Prepared Instance : Bundles all the classes together.
+3. The **[QsarAddinDefinitions](https://github.com/marcabrus/TBVegaAddin/wiki/QsarAddinDefinitions)** (not mandatory) Info about the model
 4. **PredictionAddin** defines the data that will be carried out with the prediction , and the domain definer
-5. **QsarAddin** the class where you perform the operation (and where you need to bind possible external software)
+5. **[QsarAddin](https://github.com/marcabrus/TBVegaAddin/wiki/QsarAddin)** the class where you perform the operation (and where you need to bind possible external software)
 
