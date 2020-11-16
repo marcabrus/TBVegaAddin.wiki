@@ -1,1 +1,0 @@
-https://github.com/marcabrus/TBVegaAddin/wiki#use-cases-of-sdk
