@@ -7,36 +7,36 @@ Code 7 method to retrieve scale from modelinfo
 ```cs
  //methods to return the scale
  //TODO check if scale is returned correctly, add some throwing errors
-publicTbScale returnscale(Dictionary\&lt;string, string\&gt; Modelinfo)
+publicTbScale returnscale(Dictionary<string, string> Modelinfo)
  {
-if (Modelinfo[&quot;Unit&quot;] == &quot;a-dimensional&quot;)
+if (Modelinfo["Unit"] == "a-dimensional")
  {
-return (TbScale)newTbRatioScale(TbScale.MolarConcentration, &quot;mol/L&quot;);
+return (TbScale)newTbRatioScale(TbScale.MolarConcentration, "mol/L");
  }
 //generalize with unit family
-if (Modelinfo[&quot;Endpoint&quot;] == &quot;BCF&quot;)
+if (Modelinfo["Endpoint"] == "BCF")
  {
-return (TbScale)newTbRatioScale(TbScale.SpecificVolume, Modelinfo[&quot;Unit&quot;]);
+return (TbScale)newTbRatioScale(TbScale.SpecificVolume, Modelinfo["Unit"]);
  }
-if (Modelinfo[&quot;UnitFamily&quot;] == &quot;Mass concentration&quot;)
+if (Modelinfo["UnitFamily"] == "Mass concentration")
  {
-return (TbScale)newTbRatioScale(TbScale.MassConcentration, Modelinfo[&quot;Unit&quot;]);
+return (TbScale)newTbRatioScale(TbScale.MassConcentration, Modelinfo["Unit"]);
 
  }
 
-if (Modelinfo[&quot;Classes&quot;] != &quot;?&quot;)
+if (Modelinfo["Classes"] != "?")
  {
-string[] classes = Modelinfo[&quot;Classes&quot;].Split(new[] { &quot;;&quot; }, StringSplitOptions.None); ;
-returnnewTbOrdinalScale(Modelinfo[&quot;tag&quot;], Modelinfo[&quot;UnitFamily&quot;], Guid.Parse(Modelinfo[&quot;ClassesGUID&quot;]), classes);
+string[] classes = Modelinfo["Classes"].Split(new[] { ";" }, StringSplitOptions.None); ;
+returnnewTbOrdinalScale(Modelinfo["tag"], Modelinfo["UnitFamily"], Guid.Parse(Modelinfo["ClassesGUID"]), classes);
  }
 
-if (Modelinfo[&quot;Unit&quot;] == &quot;Unknown&quot;| Modelinfo[&quot;Unit&quot;] == &quot;no Unit&quot;)
+if (Modelinfo["Unit"] == "Unknown"| Modelinfo["Unit"] == "no Unit")
  {
 
 returnTbRatioScale.EmptyRatioScale;
  }
 //TODO add the correct tag
-returnnewTbRatioScale(Modelinfo[&quot;tag&quot;], Modelinfo[&quot;UnitFamily&quot;], Guid.Parse(Modelinfo[&quot;ClassesGUID&quot;]), Modelinfo[&quot;Unit&quot;]);
+returnnewTbRatioScale(Modelinfo["tag"], Modelinfo["UnitFamily"], Guid.Parse(Modelinfo["ClassesGUID"]), Modelinfo["Unit"]);
  }
  }
 } 
@@ -59,7 +59,7 @@ namespaceVegaAddins.Qsar
 publicclassTbQsarAddinFactory : ITbQsarFactory, ITbObjectFactory, ITbObjectFactoryDomain
 {
 
-privatereadonlyDictionary\&lt;string, string\&gt; Modelinfo;
+privatereadonlyDictionary<string, string> Modelinfo;
 
 publicTbObjectFlagsFlags { get; }
 
@@ -79,7 +79,7 @@ publicstringClientDomainExplainer
 {
 get
 {
-return&quot;VEGA ADI&quot;;
+return"VEGA ADI";
  }
  }
 
@@ -101,11 +101,11 @@ return (string)null;
  }
  }
 
-publicIReadOnlyList\&lt;string\&gt;EndpointLocation { get; }
+publicIReadOnlyList<string>EndpointLocation { get; }
 
 publicTbScaleScaleDeclaration { get; }
 
-publicIReadOnlyList\&lt;QsarDescriptorInfo\&gt; XDescriptors { get; privateset; }
+publicIReadOnlyList<QsarDescriptorInfo> XDescriptors { get; privateset; }
 
 publicstringQmrfLocation { get; privateset; }
 
@@ -117,28 +117,28 @@ returnQsarAddinDefinitions.M4RatioModelStatistics;
  }
  }
 
-publicTbQsarAddinFactory(Dictionary\&lt;string, string\&gt; Modelinfo)
+publicTbQsarAddinFactory(Dictionary<string, string> Modelinfo)
  {
 this.Modelinfo = Modelinfo;
 
 Flags = TbObjectFlags.None;
 //Here should be extracted from data
-ObjectId = newTbObjectId(&quot;VEGA - &quot;+ Modelinfo[&quot;Modelname&quot;], newGuid(Modelinfo[&quot;Guid&quot;]), newVersion(1, 0));
+ObjectId = newTbObjectId("VEGA - "+ Modelinfo["Modelname"], newGuid(Modelinfo["Guid"]), newVersion(1, 0));
 ObjectAbout = QsarAddinDefinitions.GetM4ObjectAbout(Modelinfo);
-EndpointLocation = newList\&lt;string\&gt;()
+EndpointLocation = newList<string>()
  {
-Modelinfo[&quot;Endpoint location1&quot;],
-Modelinfo[&quot;Endpoint location2&quot;]
+Modelinfo["Endpoint location1"],
+Modelinfo["Endpoint location2"]
  };
 //deal with not reported duration key
-Tuple\&lt;string, TbData\&gt; durationKeyValuePair = newTuple\&lt;string, TbData\&gt;(&quot;Duration&quot;, newTbData(newTbUnit(TbScale.EmptyRatioScale.Name, string.Empty), newdouble?(0.0)));
-if (Modelinfo[&quot;Duration(unit)&quot;] != &quot;&quot;)
+Tuple<string, TbData> durationKeyValuePair = newTuple<string, TbData>("Duration", newTbData(newTbUnit(TbScale.EmptyRatioScale.Name, string.Empty), newdouble?(0.0)));
+if (Modelinfo["Duration(unit)"] != "")
  {
- durationKeyValuePair = newTuple\&lt;string, TbData\&gt;(&quot;Duration&quot;, newTbData(newTbUnit(TbScale.Time.Name, Modelinfo[&quot;Duration(unit)&quot;]),
-double.Parse(Modelinfo[&quot;Duration(value)&quot;])));
+ durationKeyValuePair = newTuple<string, TbData>("Duration", newTbData(newTbUnit(TbScale.Time.Name, Modelinfo["Duration(unit)"]),
+double.Parse(Modelinfo["Duration(value)"])));
  }
 // define metadata for the endpoint tree hierachy
-Metadata = newTbMetadata((IReadOnlyDictionary\&lt;string, string\&gt;)QsarAddinDefinitions.getMetaDataValues(Modelinfo), (IReadOnlyDictionary\&lt;string, TbData\&gt;)newDictionary\&lt;string, TbData\&gt;()
+Metadata = newTbMetadata((IReadOnlyDictionary<string, string>)QsarAddinDefinitions.getMetaDataValues(Modelinfo), (IReadOnlyDictionary<string, TbData>)newDictionary<string, TbData>()
  {
  {
  durationKeyValuePair.Item1,
@@ -159,18 +159,18 @@ Code x
 ```cs
  publicclassPredictionAddin : ITbPrediction
 {
-publicPredictionAddin(TbDatavalue, TbMetadata metadata, IReadOnlyDictionary\&lt;TbObjectId, TbData\&gt; xDescriptorsValues)
+publicPredictionAddin(TbDatavalue, TbMetadata metadata, IReadOnlyDictionary<TbObjectId, TbData> xDescriptorsValues)
  {
 Value = value;
 Metadata = metadata;
-XDescriptorsValues = xDescriptorsValues.ToDictionary(kvp =\&gt; kvp.Key, kvp =\&gt; kvp.Value);
+XDescriptorsValues = xDescriptorsValues.ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
  }
 
 publicTbDataValue { get; }
 
 publicTbMetadataMetadata { get; }
 
-publicIReadOnlyDictionary\&lt;TbObjectId, TbData\&gt; XDescriptorsValues { get; }
+publicIReadOnlyDictionary<TbObjectId, TbData> XDescriptorsValues { get; }
  }
 } 
 
