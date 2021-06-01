@@ -91,7 +91,7 @@ In our case the min question was to understand how to enable communication betwe
 
 Different solutions have been considered:
 
-- Parse a csv from existing CLI (versione svilupata da alberto) Is it possible to call in background a command line version of VEGA that will generate a csv with the predictions and then parse the obtained csv.
+- Parse a csv from existing CLI (Already published by KODE). Is it possible to call in background a command line version of VEGA that will generate a csv with the predictions and then parse the obtained csv.
 - Build a CLI that print on screen the results an then redirect the standard output on the application.
 - Use some libraries that makes a bridge between JVM and CLR through JNI. (Jni4net)
 
@@ -268,7 +268,7 @@ public TbDomainStatus CheckDomain(ITbBasket basket)
         }
 
 ```
-Analysing the example, it&#39;s easy to understand what are the required classes to build a successful plugin via SDK.
+
 
 ## Required classes for the docking
 
